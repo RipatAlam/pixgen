@@ -1,11 +1,12 @@
 import { Card, Chip, Separator } from "@heroui/react";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import { BiDownload } from "react-icons/bi";
 import { FaHeart } from "react-icons/fa";
 
 const PhotoCard = ({ photo }) => {
-  console.log(photo);
+  //console.log(photo);
   return (
     <Card className="border rounded-xl">
       <div className="relative w-full aspect-square">
@@ -16,7 +17,9 @@ const PhotoCard = ({ photo }) => {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           fill
         />
-        <Chip size="sm" className="absolute top-2 left-2">{photo.category}</Chip>
+        <Chip size="sm" className="absolute top-2 left-2">
+          {photo.category}
+        </Chip>
       </div>
 
       <div>
@@ -40,7 +43,14 @@ const PhotoCard = ({ photo }) => {
           <p>{photo.downloads}</p>
         </div>
       </div>
-      <button variant="outline" className={"w-full border rounded-2xl font-semibold"}>View</button>
+      <Link href={`/all-photos/${photo.id}`}>
+        <button
+          variant="outline"
+          className={"w-full border rounded-2xl font-semibold"}
+        >
+          View
+        </button>
+      </Link>
     </Card>
   );
 };
