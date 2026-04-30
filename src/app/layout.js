@@ -21,7 +21,9 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">
         <Navbar />
-        {children}
+        <main className="mx-auto max-w-7xl">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
